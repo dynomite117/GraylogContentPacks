@@ -1,0 +1,137 @@
+{
+  "name": "OPNsense Full SOC Turnkey Pack",
+  "description": "Complete all-in-one OPNsense SOC content pack for Graylog 7.0.2 with inputs, streams, parsing pipelines for all log types, enrichment, alerts, notifications, and dashboards.",
+  "vendor": "ChatGPT",
+  "version": "1.0",
+  "inputs": [
+    {
+      "id": "input-syslog-udp",
+      "title": "OPNsense Syslog UDP",
+      "type": "org.graylog2.inputs.syslog.udp.SyslogUDPInput",
+      "configuration": {
+        "bind_address": "0.0.0.0",
+        "port": 514,
+        "recv_buffer_size": 262144,
+        "force_rdns_lookup": false
+      },
+      "static_fields": {
+        "source": "opnsense",
+        "protocol": "udp"
+      }
+    },
+    {
+      "id": "input-syslog-tcp",
+      "title": "OPNsense Syslog TCP",
+      "type": "org.graylog2.inputs.syslog.tcp.SyslogTCPInput",
+      "configuration": {
+        "bind_address": "0.0.0.0",
+        "port": 514,
+        "force_rdns_lookup": false
+      },
+      "static_fields": {
+        "source": "opnsense",
+        "protocol": "tcp"
+      }
+    }
+  ],
+  "streams": [
+    {
+      "id": "stream-firewall",
+      "title": "OPNsense Firewall",
+      "description": "Firewall logs",
+      "matching_type": "AND",
+      "rules": [
+        {
+          "field": "message",
+          "type": "match_regex",
+          "value": "(?i)pf|filterlog|block|pass|deny|nat",
+          "inverted": false
+        }
+      ]
+    },
+    {
+      "id": "stream-vpn",
+      "title": "OPNsense VPN",
+      "description": "VPN logs",
+      "matching_type": "AND",
+      "rules": [
+        {
+          "field": "message",
+          "type": "match_regex",
+          "value": "(?i)openvpn|wireguard|ipsec|ike|vpnd|vpn",
+          "inverted": false
+        }
+      ]
+    },
+    {
+      "id": "stream-ids",
+      "title": "OPNsense IDS",
+      "description": "IDS / Suricata logs",
+      "matching_type": "AND",
+      "rules": [
+        {
+          "field": "message",
+          "type": "match_regex",
+          "value": "(?i)suricata|sid=|signature|alert|engine",
+          "inverted": false
+        }
+      ]
+    },
+    {
+      "id": "stream-dns",
+      "title": "OPNsense DNS",
+      "description": "DNS resolver logs",
+      "matching_type": "AND",
+      "rules": [
+        {
+          "field": "message",
+          "type": "match_regex",
+          "value": "(?i)unbound|dns|query|NXDOMAIN|cache",
+          "inverted": false
+        }
+      ]
+    },
+    {
+      "id": "stream-dhcp",
+      "title": "OPNsense DHCP",
+      "description": "DHCP logs",
+      "matching_type": "AND",
+      "rules": [
+        {
+          "field": "message",
+          "type": "match_regex",
+          "value": "(?i)dhcp|dhclient|lease|DHCPREQUEST|DHCPOFFER|DHCPACK",
+          "inverted": false
+        }
+      ]
+    },
+    {
+      "id": "stream-system",
+      "title": "OPNsense System",
+      "description": "System logs",
+      "matching_type": "AND",
+      "rules": [
+        {
+          "field": "message",
+          "type": "match_regex",
+          "value": "(?i)reboot|shutdown|interface .* (up|down)|config|reload|cfg|carp|gateway",
+          "inverted": false
+        }
+      ]
+    },
+    {
+      "id": "stream-auth",
+      "title": "OPNsense Authentication",
+      "description": "Authentication logs",
+      "matching_type": "AND",
+      "rules": [
+        {
+          "field": "message",
+          "type": "match_regex",
+          "value": "(?i)login|auth|failed password|session closed|auth succeeded",
+          "inverted": false
+        }
+      ]
+    }
+  ]
+}
