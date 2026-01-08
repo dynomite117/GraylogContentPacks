@@ -1,0 +1,4 @@
+{
+  "name": "TrueNAS SCALE Persistent Monitoring Pack",
+  "description": "Content pack for fully persistent TrueNAS SCALE Graylog setup with system, ZFS, SMB/NFS, containers, pods, and VMs."
+}
